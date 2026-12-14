@@ -1,7 +1,7 @@
 from fastapi import APIRouter, HTTPException, Depends
 from app.modeles import RucheReponse, RucheCreation
 from app.donnees import RUCHES, trouver_ruche
-from app.dependances import verifier_admin, obtenir_ruche_ou_404
+from app.dependances import verifier_admin, verifier_apiculteur, obtenir_ruche_ou_404
 
 routeur = APIRouter(prefix="/ruches", tags=["Ruches"])
 
@@ -28,7 +28,7 @@ def lister_ruche_par_id(ruche: RucheCreation = Depends(obtenir_ruche_ou_404) ):
     return ruche
 
 @routeur.post("", status_code=201, response_model=RucheReponse)
-def creer_ruche(fiche: RucheCreation):
+def creer_ruche(fiche: RucheCreation, _: None = Depends(verifier_apiculteur)):
     ruche = RucheCreation(**fiche.model_dump())
     RUCHES.append(ruche)
     return ruche
