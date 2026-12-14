@@ -1,21 +1,51 @@
-from fastapi import HTTPException, Header
-from app.modeles import RucheCreation, SiteCreation
-from app.donnees import RUCHES, trouver_ruche, SITES, trouver_site
+from fastapi import Header
+from fastapi import APIRouter, HTTPException, Depends
+from app.modeles import RucheReponse, RucheCreation, SiteCreation
+from app.donnees import RUCHES, trouver_ruche
+from app.dependances import  apiculteur_creer_ruche, verifier_admin, obtenir_ruche_ou_404
+
+routeur = APIRouter(prefix="/ruches", tags=["Ruches"])
+
+@routeur.get("")
+def lister_ruches(id_site: str | None = None, limite: int = 2):
+    resultat = []
+    for ruche in RUCHES:
+        if id_site is None or ruche.id_site == id_site:
+            resultat.append(ruche)
+    return resultat[:limite]
 
 
+@routeur.get("/statistiques")
+def statistiques_ruches():
+    nombre = len(RUCHES)
+    if nombre == 0:
+        return {"nombres_ruches": 0, "poids_kg": 0 }
+    total = 0
+    for ruche in RUCHES:
+        total = total + ruche.poids_kg
+    return {"nombres_ruches":nombre , "poids_kg": round(total/nombre, 1)}
 
-def obtenir_ruche_ou_404(id_ruche: str) -> RucheCreation:
-    ruche = trouver_ruche(id_ruche)
-    if ruche is None:
-        raise HTTPException(status_code=404, detail="Ruche Introuvable")
+
+@routeur.get("/{id_ruche}", response_model=RucheReponse)
+def lister_ruche_par_id(ruche: RucheCreation = Depends(obtenir_ruche_ou_404) ):
     return ruche
 
-def obtenir_site_ou_404(id_site: str) -> SiteCreation:
-    site = trouver_site(id_site)
-    if site is None:
-        raise HTTPException(status_code=404, detail="Site Introuvable")
-    return site
 
-def verifier_admin(x_role: str = Header("")):
-    if x_role != "admin":
-        raise HTTPException(status_code=403, detail="Réservé à l'administrateur")
+# @routeur.post("", status_code=201, response_model=RucheReponse)
+# def creer_ruche(fiche: RucheCreation):
+#     ruche = RucheCreation(**fiche.model_dump())
+#     RUCHES.append(ruche)
+#     return ruche
+
+
+@routeur.delete("/{id_ruche}", status_code=204, dependencies=[Depends(verifier_admin)])
+def supprimer_ruches(ruche: RucheCreation = Depends(obtenir_ruche_ou_404)):
+    RUCHES.remove(ruche)
+    
+    
+@routeur.post("", status_code=201, response_model=RucheReponse)
+def creer_ruche(
+    fiche: RucheCreation,
+    x_role: str = Header(""),
+):
+    return apiculteur_creer_ruche(x_role, RucheCreation(**fiche.model_dump()))
