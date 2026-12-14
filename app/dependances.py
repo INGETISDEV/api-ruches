@@ -19,3 +19,30 @@ def obtenir_site_ou_404(id_site: str) -> SiteCreation:
 def verifier_admin(x_role: str = Header("")):
     if x_role != "admin":
         raise HTTPException(status_code=403, detail="Réservé à l'administrateur")
+    
+    
+def apiculteur_creer_ruche(x_role, ruche: RucheCreation):
+    if x_role != "apiculteur":
+        raise HTTPException(status_code=403, detail="Réservé à l'apiculteur")
+    RUCHES.append(ruche)
+    return ruche
+
+
+def admin_add_site(x_role: str, site: SiteCreation) -> SiteCreation:
+    if x_role != "admin":
+        raise HTTPException(status_code=403, detail="Réservé à l'administrateur")
+    SITES.append(site)
+    return site
+
+
+def admin_del_site(
+    x_role: str,
+    site: SiteCreation,
+) -> None:
+    if x_role != "admin":
+        raise HTTPException(
+            status_code=403,
+            detail="Réservé à l'administrateur",
+        )
+
+    SITES.remove(site)
