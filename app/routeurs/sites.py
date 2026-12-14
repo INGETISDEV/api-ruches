@@ -1,6 +1,8 @@
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Depends
 from app.donnees import SITES, trouver_site
 from app.modeles import SiteReponse, SiteCreation
+from app.dependances import verifier_admin
+
 
 routeur = APIRouter(prefix="/sites", tags=["Sites"])
 
@@ -15,13 +17,15 @@ def lister_sites(nom: str | None = None):
         return resultat
     return SITES
 
-@routeur.post("", status_code=201, response_model=SiteReponse)
+##on ajout la verification ici verifier_admin
+@routeur.post("", status_code=201, response_model=SiteReponse, dependencies=[Depends(verifier_admin)])
 def creer_site(fiche: SiteCreation):
     site = SiteCreation(**fiche.model_dump())
     SITES.append(site)
     return site
-
-@routeur.delete("/{id_sites}", status_code=204)
+    
+##on ajout la verification ici verifier_admin
+@routeur.delete("/{id_sites}", status_code=204, dependencies=[Depends(verifier_admin)])
 def supprimer_sites(id_sites: str):
     site = trouver_site(id_sites)
     if site is None:
