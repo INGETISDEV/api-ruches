@@ -54,3 +54,48 @@ RUCHES = [
     {"id": "CI-MAN-005", "id_site": "CI-MAN", "cooperative": "Coop. Tonkpi",
      "latitude_ref": 7.4080, "longitude_ref": -7.5480, "statut": "active", "poids_kg": 40.1},
 ]
+
+MESURES = [
+    {
+        "id": 1,
+        "id_ruche": "SN-CASA-014",
+        "horodatage": "2026-12-14T08:00:00Z",
+        "temperature_c": 34.5,
+        "humidite_pct": 61.0,
+        "poids_kg": 34.2,
+        "batterie_pct": 92,
+        "frequence_hz": 240.0,
+    },
+    {
+        "id": 2,
+        "id_ruche": "SN-BIGN-001",
+        "horodatage": "2026-12-14T08:15:00Z",
+        "temperature_c": 35.1,
+        "humidite_pct": 58.5,
+        "poids_kg": 31.5,
+        "batterie_pct": 85,
+        "frequence_hz": 255.0,
+    },
+    {
+        "id": 3,
+        "id_ruche": "CI-MAN-001",
+        "horodatage": "2026-12-14T08:30:00Z",
+        "temperature_c": 33.9,
+        "humidite_pct": 74.2,
+        "poids_kg": 38.6,
+        "batterie_pct": 79,
+        "frequence_hz": 230.0,
+    },
+]
+
+
+def trouver_site(site_id: str) -> dict | None:
+    return next((s for s in SITES if s["id"] == site_id), None)
+
+
+def trouver_ruche(ruche_id: str) -> dict | None:
+    return next((r for r in RUCHES if r["id"] == ruche_id), None)
+
+
+def trouver_mesure(mesure_id: int) -> dict | None:
+    return next((m for m in MESURES if m["id"] == mesure_id), None)
