@@ -1,5 +1,6 @@
 from pydantic import BaseModel, Field
 from enum import Enum
+from datetime import datetime
 
 ### RUCHES MODELES ###
 MOTIF_ID_SITE = r"^[A-Z]{2}-[A-Z]{3,4}$"
@@ -38,3 +39,12 @@ class SiteReponse(BaseModel):
     nom: str
     pays: str
     climat: str
+
+## MESURES MODELES
+class Mesure(BaseModel):
+    id_ruche: str
+    horodatage: datetime
+    poids_kg: float = Field(ge=0, le=150)
+    temps_interne_c: float = Field(ge=0, le=60)
+    humidite: float = Field(ge=0, le=100)
+    batterie_pct: int = Field(ge=0, le=100)

@@ -1,4 +1,4 @@
-from app.modeles import RucheCreation, SiteCreation
+from app.modeles import RucheCreation, SiteCreation, Mesure
 
 SITES: list[SiteCreation] = [
     SiteCreation(id= "SN-CASA", nom= "Ziguinchor", pays= "Sénégal",       climat= "soudano-sahélien"),
@@ -7,7 +7,7 @@ SITES: list[SiteCreation] = [
     SiteCreation(id= "CI-MAN",  nom= "Man",        pays= "Côte d'Ivoire", climat= "tropical humide")
     ]
 
-#MESURES: list[Mesure] = []
+MESURES: list[Mesure] = []
 
 RUCHES: list[RucheCreation] = [
     # Site : Ziguinchor (SN-CASA)
@@ -58,3 +58,15 @@ RUCHES: list[RucheCreation] = [
     RucheCreation(id= "CI-MAN-005", id_site= "CI-MAN", cooperative= "Coop. Tonkpi",
                   latitude_ref= 7.4080, longitude_ref= -7.5480, statut= "active", poids_kg= 40.1),
 ]
+
+def trouver_ruche(id_ruche: str):
+    for ruche in RUCHES:
+        if ruche.id == id_ruche:
+            return ruche
+    return None
+
+def trouver_site(id_site: str):
+    for site in SITES:
+        if site.id == id_site:
+            return site
+    return None
