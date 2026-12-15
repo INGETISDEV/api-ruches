@@ -17,8 +17,8 @@ def obtenir_site_ou_404(id_site: str) -> SiteCreation:
 
 def verifier_admin(x_role: str = Header("")):
     if x_role != "admin":
-        raise HTTPException(status_code=403, detail="Acc?s r?serv? ? l'administrateur")
+        raise HTTPException(status_code=403, detail="Accès réservé à l'administrateur")
 
 def verifier_apiculteur(x_role: str = Header("")):
     if x_role != "apiculteur":
-        raise HTTPException(status_code=403, detail="Acc?s r?serv? ? l'apiculteur")
+        raise HTTPException(status_code=403, detail="Accès réservé à l'apiculteur")

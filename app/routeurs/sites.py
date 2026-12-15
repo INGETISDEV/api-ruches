@@ -30,7 +30,6 @@ def supprimer_sites(id_sites: str):
     if site is None:
         raise HTTPException(status_code=404, detail="Site Introuvable")
     SITES.remove(site)
-
 ### Passerelle
 
 async def interroger_passerelle(id_site: str):
@@ -60,5 +59,3 @@ async def synchroniser_tous():
     resultats = await asyncio.gather(*taches)
     fin = round(time.perf_counter()-debut, 1)
     return {"duree_s": fin, "sites": resultats}
-
-    
