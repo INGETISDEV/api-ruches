@@ -49,11 +49,9 @@ class Mesure(BaseModel):
     humidite: float = Field(ge=0, le=100)
     batterie_pct: int = Field(ge=0, le=100)
 
-
-
 class Alerte(BaseModel):
     id_ruche: str
+    type: str
     message: str
     creee_le: datetime
-    traitee: bool
-    
+    traitee: bool = False

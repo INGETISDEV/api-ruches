@@ -1,9 +1,7 @@
 from fastapi import HTTPException, Header
 from app.modeles import RucheCreation, SiteCreation
-from app.donnees import RUCHES, trouver_ruche, SITES, trouver_site
+from app.donnees import trouver_ruche, trouver_site
 from app.erreurs import RucheIntrouvableException
-
-
 
 def obtenir_ruche_ou_404(id_ruche: str) -> RucheCreation:
     ruche = trouver_ruche(id_ruche)

@@ -61,6 +61,9 @@ RUCHES: list[RucheCreation] = [
                   latitude_ref= 7.4080, longitude_ref= -7.5480, statut= "active", poids_kg= 40.1),
 ]
 
+ruches_de_depart: list[RucheCreation] = list(RUCHES)
+sites_de_depart: list[SiteCreation] = list(SITES)
+
 
 
 def trouver_ruche(id_ruche: str):
@@ -76,10 +79,10 @@ def trouver_site(id_site: str):
     return None
 
 def mesure_precedente(mesure: Mesure):
-    mesures_de_la_ruche= []
+    mesures_de_la_ruche = []
     for m in MESURES:
         if m.id_ruche == mesure.id_ruche:
             mesures_de_la_ruche.append(m)
-    if len(mesures_de_la_ruche)<2:
+    if len(mesures_de_la_ruche) < 2:
         return None
     return mesures_de_la_ruche[-2]

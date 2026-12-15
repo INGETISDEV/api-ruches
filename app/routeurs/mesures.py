@@ -4,8 +4,6 @@ from app.modeles import Mesure
 from app.analyse import analyser_mesure
 from app.erreurs import RucheIntrouvableException, TrameRejouee
 
-
-
 routeur = APIRouter(prefix="/mesures", tags=["Mesures"])
 
 def verifier_non_rejouee(mesure: Mesure):

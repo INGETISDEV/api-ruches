@@ -1,4 +1,5 @@
 from fastapi import APIRouter
+
 from app.donnees import ALERTES
 from app.modeles import Alerte
 

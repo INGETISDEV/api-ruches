@@ -34,36 +34,33 @@ def supprimer_sites(id_sites: str):
         raise HTTPException(status_code=404, detail="Site Introuvable")
     SITES.remove(site)
 
+### Passerelle
 
-    ### Passerelle
-async def interroger_paralelle(id_site: str):
+async def interroger_passerelle(id_site: str):
     await asyncio.sleep(1)
     return {"id_site": id_site, "etat": "en ligne"}
 
 
-
-@routeur.get("/{id_sites}/synchronisation/")
-
-async def synchronisation_sites(id_site: str):
-        return await interroger_paralelle(id_site)
+@routeur.get("/{id_site}/synchronisation")
+async def synchroniser_sites(id_site: str):
+    return await interroger_passerelle(id_site)
 
 
-@routeur.get("/{id_sites}/synchronisation/sequencielle")
+@routeur.get("/synchronisation/sequentielle")
 async def synchroniser_un_par_un():
-    debut= time.perf_counter()
+    debut = time.perf_counter()
     resultats = []
     for site in SITES:
-        resultat = await interroger_paralelle(site.id)
+        resultat = await interroger_passerelle(site.id)
         resultats.append(resultat)
-    fin = time.perf_counter()
-    duree = fin - debut
-    return {"resultats": resultats, "duree": duree}
+    fin = round(time.perf_counter() - debut, 1)
+    return {"duree_s": fin, "sites": resultats}
 
-@routeur.get("/{id_sites}/synchronisation/paralelle")
-async def synchroniser_tout():
+
+@routeur.get("/synchronisation/parallele")
+async def synchroniser_tous():
     debut = time.perf_counter()
-    taches = [interroger_paralelle(site.id) for site in SITES]
+    taches = [interroger_passerelle(site.id) for site in SITES]
     resultats = await asyncio.gather(*taches)
-    fin = time.perf_counter()
-    duree = fin - debut
-    return {"resultats": resultats, "duree": duree}
+    fin = round(time.perf_counter() - debut, 1)
+    return {"duree_s": fin, "sites": resultats}
