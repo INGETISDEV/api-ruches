@@ -4,6 +4,7 @@ from fastapi import APIRouter, HTTPException, Depends
 from app.donnees import SITES, trouver_site
 from app.modeles import SiteReponse, SiteCreation
 from app.dependances import verifier_admin
+from app.erreurs import SiteIntrouvableException
 
 
 routeur = APIRouter(prefix="/sites", tags=["Sites"])
@@ -31,7 +32,7 @@ def creer_site(fiche: SiteCreation):
 def supprimer_sites(id_sites: str):
     site = trouver_site(id_sites)
     if site is None:
-        raise HTTPException(status_code=404, detail="Site Introuvable")
+        raise SiteIntrouvableException(id_sites)
     SITES.remove(site)
 
 ### Passerelle

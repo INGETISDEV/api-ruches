@@ -1,7 +1,7 @@
 from fastapi import APIRouter, HTTPException, BackgroundTasks
 from app.donnees import MESURES, trouver_ruche
 from app.modeles import Mesure
-from app.analyse import analyser_mesure
+from app.analyse import analyser_mesure, variation_temperature_interne
 from app.erreurs import RucheIntrouvableException, TrameRejouee
 
 routeur = APIRouter(prefix="/mesures", tags=["Mesures"])
@@ -25,6 +25,7 @@ def recevoir_mesure(mesure: Mesure, taches: BackgroundTasks):
     verifier_non_rejouee(mesure)
     MESURES.append(mesure)
     taches.add_task(analyser_mesure, mesure)
+    taches.add_task(variation_temperature_interne, mesure)
     return mesure
 
 @routeur.get("/ruches/{id_ruche}/mesures")

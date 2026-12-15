@@ -15,3 +15,8 @@ def lister_alertes_ruche(id_ruche: str | None = None, traitee: bool | None = Non
             continue
         resultat.append(alerte)
     return resultat
+
+
+@routeur.get("/temperature", response_model=list[Alerte])
+def lister_alertes_temperature():
+    return [z for z in ALERTES if "température" == z.type and not z.traitee]
