@@ -29,6 +29,12 @@ class SiteIntrouvable(Exception):
         self.id_site = id_site
 
 
+class VariationTemperatureAnormale(Exception):
+    def __init__(self, id_ruche: str, variation: float):
+        self.id_ruche = id_ruche
+        self.variation = variation
+
+
 class TrameRejouee(Exception):
     def __init__(self, id_ruche: str, horodatage):
         self.id_ruche = id_ruche
@@ -79,7 +85,27 @@ async def gerer_trame_rejouee(request: Request, exc: TrameRejouee):
     )
 
 
+async def gerer_variation_temperature(request: Request, exc: VariationTemperatureAnormale):
+    if exc.variation > 0:
+        direction = "augmenté"
+    else:
+        direction = "baissé"
+    message = (
+        f"La température de la ruche '{exc.id_ruche}' a {direction} "
+        f"de {abs(exc.variation):.1f} °C"
+    )
+    journal.warning(f"Erreur température : {message} sur {request.method} {request.url.path}")
+    return JSONResponse(
+        status_code=status.HTTP_400_BAD_REQUEST,
+        content={
+            "erreur": "variation_temperature",
+            "message": message,
+        },
+    )
+
+
 def enregistrer_gestionnaires_erreurs(app: FastAPI) -> None:
     app.add_exception_handler(RucheIntrouvable, gerer_ruche_introuvable)
     app.add_exception_handler(SiteIntrouvable, gerer_site_introuvable)
     app.add_exception_handler(TrameRejouee, gerer_trame_rejouee)
+    app.add_exception_handler(VariationTemperatureAnormale, gerer_variation_temperature)
