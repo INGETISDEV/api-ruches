@@ -14,6 +14,11 @@ class TrameRejouee(Exception):
         self.id_ruche = id_ruche
         self.horodatage = horodatage
 
+class VariationTemperature(Exception):
+    def __init__(self, id_ruche: str, variation: float):
+        self.id_ruche = id_ruche
+        self.variation = variation
+
 #### Gestionnaires
 async def gerer_ruche_introuvable(request: Request, exc: RucheIntrouvable):
     ## Message equipe
@@ -31,4 +36,15 @@ async def gerer_trame_rejouee(request: Request, exc: TrameRejouee):
     return JSONResponse(
         status_code=409,
         content={"erreur": "trame_rejouee", "message": "Cette mesure a déjà été reçue."},
+    )
+    
+async def gerer_variation_temperature(request: Request, exc: VariationTemperature):
+    sens = "augmenté" if exc.variation > 0 else "baissé"
+    journal.warning("Variation de température sur %s: %+.1f °C", exc.id_ruche, exc.variation)
+    return JSONResponse(
+        status_code=422,
+        content={
+            "erreur": "variation_temperature",
+            "message": f"La température de la ruche {exc.id_ruche} a {sens} de {abs(exc.variation):.1f} °C",
+        },
     )
