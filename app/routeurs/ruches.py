@@ -6,7 +6,7 @@ from app.dependances import verifier_admin, verifier_apiculteur, obtenir_ruche_o
 routeur = APIRouter(prefix="/ruches", tags=["Ruches"])  # toutes les routes de ce fichier commencent par /ruches
 
 @routeur.get("")
-def lister_ruches(id_site: str | None = None, limite: int = 2):
+def lister_ruches(id_site: str | None = None, limite: int = len(RUCHES)):
     resultat = []
     for ruche in RUCHES:
         if id_site is None or ruche.id_site == id_site:
