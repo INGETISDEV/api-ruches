@@ -12,3 +12,11 @@ def lister_alertes(id_ruche: str | None = None):
         if id_ruche is None or alerte.id_ruche == id_ruche:
             resultat.append(alerte)
     return resultat
+
+@routeur.get("/temperature", response_model=list[Alerte])
+def lister_alertes_temperature(id_ruche: str | None = None):
+    resultat = []
+    for alerte in ALERTES:
+        if alerte.type == "temperature" and (id_ruche is None or alerte.id_ruche == id_ruche):
+            resultat.append(alerte)
+    return resultat
