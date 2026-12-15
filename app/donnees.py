@@ -1,4 +1,4 @@
-from app.modeles import RucheCreation, SiteCreation, Mesure
+from app.modeles import RucheCreation, SiteCreation, Mesure, Alerte
 
 SITES: list[SiteCreation] = [
     SiteCreation(id= "SN-CASA", nom= "Ziguinchor", pays= "Sénégal",       climat= "soudano-sahélien"),
@@ -8,6 +8,8 @@ SITES: list[SiteCreation] = [
     ]
 
 MESURES: list[Mesure] = []
+
+ALERTES: list[Alerte] = []
 
 RUCHES: list[RucheCreation] = [
     # Site : Ziguinchor (SN-CASA)
@@ -70,3 +72,12 @@ def trouver_site(id_site: str):
         if site.id == id_site:
             return site
     return None
+
+def mesure_precedente(mesure: Mesure):
+    mesures_de_la_ruche = []
+    for m in MESURES:
+        if m.id_ruche == mesure.id_ruche:
+            mesures_de_la_ruche.append(m)
+    if len(mesures_de_la_ruche) < 2:
+        return None
+    return mesures_de_la_ruche[-2]
