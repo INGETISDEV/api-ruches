@@ -9,6 +9,19 @@ class RucheIntrouvable(Exception):
     def __init__(self, id_ruche:str):
         self.id_ruche = id_ruche
 
+#Créer l'exception
+
+class SiteIntrouvable(Exception):
+    def __init__(self, id_site: str):
+        self.id_site = id_site
+
+        
+class VariationTemperature(Exception):
+    def __init__(self, id_ruche: str, variation: float):
+        self.id_ruche = id_ruche
+        self.variation = variation
+       
+
 class TrameRejouee(Exception):
     def __init__(self, id_ruche: str, horodatage):
         self.id_ruche = id_ruche
@@ -31,4 +44,12 @@ async def gerer_trame_rejouee(request: Request, exc: TrameRejouee):
     return JSONResponse(
         status_code=409,
         content={"erreur": "trame_rejouee", "message": "Cette mesure a déjà été reçue."},
+    )
+# la fonction qui gère exception
+async def gerer_site_introuvable(request: Request, exc: SiteIntrouvable):
+    journal.warning(f"Site {exc.id_site} introuvable sur {request.method} {request.url.path}")
+
+    return JSONResponse(
+        status_code=404,
+        content={"erreur": "site_introuvable", "message": f"Le site {exc.id_site} n'existe pas"}
     )
