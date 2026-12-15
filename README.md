@@ -1,6 +1,7 @@
 # api-ruches
 https://github.com/INGETISDEV/api-ruches.git
 
+**Nom et prénom : El Housseine SY**
 
 ## À rendre (14/12)
 #‰‰ QUESTION 1: Créer une dependance qui permet uniquement à l'apiculteur de créer une ruche
