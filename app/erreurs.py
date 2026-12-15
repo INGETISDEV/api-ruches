@@ -32,3 +32,24 @@ async def gerer_trame_rejouee(request: Request, exc: TrameRejouee):
         status_code=409,
         content={"erreur": "trame_rejouee", "message": "Cette mesure a déjà été reçue."},
     )
+
+class TemperatureAnormale(Exception):
+    def __init__(self, id_ruche: str, variation: float):
+        self.id_ruche = id_ruche
+        self.variation = variation
+
+
+class SiteIntrouvable(Exception):
+    def __init__(self, id_site: str):
+        self.id_site = id_site
+
+async def gerer_site_introuvable(request: Request, exc: SiteIntrouvable):
+    journal.warning("Site %s introuvable", exc.id_site)
+
+    return JSONResponse(
+        status_code=404,
+        content={
+            "erreur": "site_introuvable",
+            "message": f"Le site {exc.id_site} n'existe pas"
+        }
+    )

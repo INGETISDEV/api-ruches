@@ -1,7 +1,7 @@
 
-from fastapi import APIRouter, HTTPException, Depends
+from fastapi import APIRouter, Depends
 from app.modeles import RucheReponse, RucheCreation
-from app.donnees import RUCHES, trouver_ruche
+from app.donnees import RUCHES
 from app.dependances import (
     verifier_admin,
     verifier_apiculteur,
@@ -12,23 +12,27 @@ routeur = APIRouter(prefix="/ruches", tags=["Ruches"])
 
 
 @routeur.get("")
-def lister_ruches(id_site: str | None = None, limite: int = len(RUCHES)):
+def lister_ruches(id_site: str | None = None, limite: int = 100):
     resultat = []
+
     for ruche in RUCHES:
         if id_site is None or ruche.id_site == id_site:
             resultat.append(ruche)
+
     return resultat[:limite]
 
 
 @routeur.get("/statistiques")
 def statistiques_ruches():
     nombre = len(RUCHES)
+
     if nombre == 0:
         return {"nombres_ruches": 0, "poids_kg": 0}
 
     total = 0
+
     for ruche in RUCHES:
-        total = total + ruche.poids_kg
+        total += ruche.poids_kg
 
     return {
         "nombres_ruches": nombre,
@@ -43,7 +47,7 @@ def lister_ruche_par_id(
     return ruche
 
 
-# QUESTION 1 : SEUL L'APICULTEUR PEUT CREER UNE RUCHE
+# Seul l'apiculteur peut creer une ruche
 
 @routeur.post(
     "",
