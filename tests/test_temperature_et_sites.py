@@ -7,6 +7,31 @@ from app.modeles import Alerte, TYPE_ALERTE_TEMPERATURE_QUEENBEE
 from tests.outils import client, mesure_valide
 
 
+def test_queenbee_preserve_l_alerte_existante_de_chute_de_poids():
+    client.post(
+        "/mesures",
+        json=mesure_valide(
+            horodatage="2027-03-14T08:00:00Z",
+            poids_kg=34.2,
+            temps_interne_c=20,
+        ),
+    )
+
+    reponse_mesure_queenbee = client.post(
+        "/mesures",
+        json=mesure_valide(
+            horodatage="2027-03-14T08:01:00Z",
+            poids_kg=28.0,
+            temps_interne_c=20,
+        ),
+    )
+
+    assert reponse_mesure_queenbee.status_code == 201
+    assert len(ALERTES) == 1
+    assert ALERTES[0].type == "essaimage possible"
+    assert ALERTES[0].message == "Chute de poids de 6.2 kg"
+
+
 @pytest.mark.parametrize(
     ("temperature_queenbee_testee_c", "sens_variation_queenbee_attendu"),
     [(31.0, "augmenté"), (9.0, "baissé")],

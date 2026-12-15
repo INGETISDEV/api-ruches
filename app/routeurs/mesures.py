@@ -1,7 +1,7 @@
 from fastapi import APIRouter, HTTPException, BackgroundTasks
 from app.donnees import MESURES, trouver_ruche
 from app.modeles import Mesure
-from app.analyse import analyser_variation_thermique_queenbee
+from app.analyse import analyser_mesure, analyser_variation_thermique_queenbee
 from app.erreurs import RucheIntrouvable, TrameRejouee
 
 routeur = APIRouter(prefix="/mesures", tags=["Mesures"])
@@ -17,6 +17,7 @@ def recevoir_mesure(mesure: Mesure, taches: BackgroundTasks):
         raise RucheIntrouvable(mesure.id_ruche)
     verifier_non_rejouee(mesure)
     MESURES.append(mesure)
+    taches.add_task(analyser_mesure, mesure)
     taches.add_task(analyser_variation_thermique_queenbee, mesure)
     return mesure
 
