@@ -6,12 +6,12 @@ from app.dependances import verifier_admin, obtenir_ruche_ou_404, verifier_apicu
 routeur = APIRouter(prefix="/ruches", tags=["Ruches"])
 
 @routeur.get("")
-def lister_ruches(id_site: str | None = None, limite: int = 2):
+def lister_ruches(id_site: str | None = None):
     resultat = []
     for ruche in RUCHES:
         if id_site is None or ruche.id_site == id_site:
             resultat.append(ruche)
-    return resultat[:limite]
+    return resultat[:]
 
 @routeur.get("/statistiques")
 def statistiques_ruches():
