@@ -1,17 +1,19 @@
 from app.modeles import RucheCreation, SiteCreation, Mesure, Alerte
 
-SITES: list[SiteCreation] = [
+def sites_de_depart() -> list[SiteCreation] : return [
     SiteCreation(id= "SN-CASA", nom= "Ziguinchor", pays= "Sénégal",       climat= "soudano-sahélien"),
     SiteCreation(id= "SN-BIGN", nom= "Bignona",    pays= "Sénégal",       climat= "soudano-sahélien"),
     SiteCreation(id= "SN-KOLD", nom= "Kolda",      pays= "Sénégal",       climat= "soudano-sahélien"),
     SiteCreation(id= "CI-MAN",  nom= "Man",        pays= "Côte d'Ivoire", climat= "tropical humide")
     ]
 
+SITES: list[SiteCreation] = sites_de_depart()
+
 MESURES: list[Mesure] = []
 
 ALERTES: list[Alerte] = []
 
-RUCHES: list[RucheCreation] = [
+def ruches_de_depart()-> list[RucheCreation] : return [
     # Site : Ziguinchor (SN-CASA)
     RucheCreation(id= "SN-CASA-014", id_site= "SN-CASA", cooperative= "Coop. Kassoumay",
                   latitude_ref= 12.5833, longitude_ref= -16.2833, statut= "active", poids_kg= 34.2),
@@ -61,13 +63,17 @@ RUCHES: list[RucheCreation] = [
                   latitude_ref= 7.4080, longitude_ref= -7.5480, statut= "active", poids_kg= 40.1),
 ]
 
+RUCHES: list[RucheCreation] = ruches_de_depart()
+
 def trouver_ruche(id_ruche: str):
+    # Renvoie la ruche qui a cet identifiant, ou None si elle n'existe pas.
     for ruche in RUCHES:
         if ruche.id == id_ruche:
             return ruche
     return None
 
 def trouver_site(id_site: str):
+    # Renvoie le site qui a cet identifiant, ou None si elle n'existe pas.
     for site in SITES:
         if site.id == id_site:
             return site

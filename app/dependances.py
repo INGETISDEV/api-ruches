@@ -1,11 +1,12 @@
 from fastapi import HTTPException, Header
 from app.modeles import RucheCreation, SiteCreation
 from app.donnees import  trouver_ruche, trouver_site
+from app.erreurs import RucheIntrouvable
 
 def obtenir_ruche_ou_404(id_ruche: str) -> RucheCreation:
     ruche = trouver_ruche(id_ruche)
     if ruche is None:
-        raise HTTPException(status_code=404, detail="Ruche Introuvable")
+        raise RucheIntrouvable(id_ruche)
     return ruche
 
 def obtenir_site_ou_404(id_site: str) -> SiteCreation:
