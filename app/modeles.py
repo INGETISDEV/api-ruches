@@ -9,6 +9,11 @@ MOTIF_ID_RUCHE= r"^[A-Z]{2}-[A-Z]{3,4}-\d{3}"
 class StatutRuche(str, Enum):
     active = "active"
     inactive = "inactive"
+
+
+temps_interne_c: float = Field(ge=0, le=60)
+humidite: float = Field(ge=0, le=100)    
+
     
 class RucheCreation(BaseModel):
     id: str = Field(pattern=MOTIF_ID_RUCHE, examples=["SN-CASA-014"])
