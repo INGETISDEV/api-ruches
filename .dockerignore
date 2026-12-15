@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+test/
+.git/
+.pycache_cache/
+*.md
