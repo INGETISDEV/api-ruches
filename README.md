@@ -1,23 +1,14 @@
 # api-ruches
 https://github.com/INGETISDEV/api-ruches.git
 
+## J1 — À rendre (14/12)
+- **QUESTION 1 :** Créer une dépendance (`verifier_apiculteur`) qui permet uniquement à l'apiculteur de créer une ruche (`POST /ruches`).
+- **Question 2 & 3 :** Dépendances (`verifier_admin`) qui permettent uniquement à l'administrateur de créer (`POST /sites`) et de supprimer (`DELETE /sites/{id_site}`) un site.
 
-## À rendre (14/12)
-#‰‰ QUESTION 1: Créer une dependance qui permet uniquement à l'apiculteur de créer une ruche
-
-### Question 2 & 3: Dependances qui permet unqiuement à l'administrateur de créer et de supprimer un site
-
-# A rendre (15/12)
-# QueenBee : température et erreurs
-
-1. **Variation de température** : si la température d'une ruche baisse ou augmente de plus de 10 °C, une erreur est déclenchée. L'analyse se fait en tâche de fond.
-
-2. **Alerte température** : créez une alerte avec un message de votre choix, qui précise de combien la température a augmenté ou baissé.
-
-3. **Erreur de température** : créez l'exception correspondante et gérez-la.
-
-4. **Site introuvable** : créez une exception et utilisez-la.
-
-5. **Filtre** : permettez de n'afficher que les alertes de température.
-
-6. **Tests** : prouvez que tout ce qui précède fonctionne.
+## J2 — À rendre (15/12) : QueenBee — Température et erreurs
+- **Variation de température (tâche de fond) :** Si la température d'une ruche baisse ou augmente de plus de 10 °C, une erreur est déclenchée et l'analyse se fait en tâche de fond (`BackgroundTasks`).
+- **Alerte température :** Créer une alerte précisant de combien la température a augmenté ou baissé.
+- **Erreur de température :** Créer l'exception correspondante (`VariationTemperatureErreur`) et la gérer.
+- **Site introuvable :** Créer une exception dédiée (`SiteIntrouvable`) et l'utiliser.
+- **Filtre :** Permettre de n'afficher que les alertes de température (`GET /alertes?type=temperature` ou `GET /alertes?uniquement_temperature=true`).
+- **Tests :** Prouver que tout ce qui précède fonctionne.
