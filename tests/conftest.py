@@ -1,7 +1,7 @@
 import pytest
 
-from app_backend import donnees
-from app_backend.main import app
+from app import donnees
+from app.main import app
 
 
 @pytest.fixture(autouse=True)

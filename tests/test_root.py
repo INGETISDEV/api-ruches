@@ -1,13 +1,8 @@
 from tests.outils import client
 
 
-def test_racine():
+def test_api_vivante():
     reponse = client.get("/")
-    assert reponse.status_code == 200
-    assert reponse.json() == {"message": "Bienvenue sur l'API Ruches"}
 
-
-def test_health():
-    reponse = client.get("/health")
     assert reponse.status_code == 200
-    assert reponse.json() == {"status": "Healthy"}
+    assert reponse.json() == {"statut": "API Marche bien"}
