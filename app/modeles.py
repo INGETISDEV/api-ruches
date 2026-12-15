@@ -45,13 +45,17 @@ class Mesure(BaseModel):
     id_ruche: str
     horodatage: datetime
     poids_kg: float = Field(ge=0, le=150)
-    temps_interne_c: float = Field(ge=0, le=60)
-    humidite: float = Field(ge=0, le=100)
+    temp_interne_c: float = Field(ge=0, le=60)
+    humidite_pct: float = Field(ge=0, le=100)
     batterie_pct: int = Field(ge=0, le=100)
+
+class TypeAlerte(str, Enum):
+    essaimage = "essaimage possible"
+    temperature = "temperature"
 
 class Alerte(BaseModel):
     id_ruche: str
-    type: str
+    type: TypeAlerte
     message: str
     creee_le: datetime
     traitee: bool = False

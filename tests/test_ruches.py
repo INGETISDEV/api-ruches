@@ -19,7 +19,7 @@ def test_filtrer_par_id():
     assert reponse.status_code == 200
     assert reponse.json()["cooperative"] == "Coop. Kassoumay"
 
-def tester_ruche_inconnue():
+def test_ruche_inconnue():
     reponse = client.get("/ruches/SN-CASA-058")
     assert reponse.status_code == 404
     assert reponse.json()["erreur"] == "ruche_introuvable"
@@ -28,7 +28,7 @@ def test_creer_ruche():
     fiche = {"id": "SN-CASA-021", "id_site": "SN-CASA", "cooperative": "Coop. Kassoumay",
         "latitude_ref": 12.5870, "longitude_ref": -16.2810, "statut": "active", "poids_kg": 12.5,
     }
-    reponse = client.post("/ruches", json=fiche)
+    reponse = client.post("/ruches", json=fiche, headers={"X-Role": "apiculteur"})
     assert reponse.status_code == 201
     assert reponse.json()["statut"] == "active"
     assert client.get("/ruches/SN-CASA-021").status_code == 200
@@ -37,7 +37,7 @@ def test_creer_ruche_poids_negatif():
     fiche = {"id": "SN-CASA-021", "id_site": "SN-CASA", "cooperative": "Coop. Kassoumay",
         "latitude_ref": 12.5870, "longitude_ref": -16.2810, "statut": "active", "poids_kg": -12.5,
     }
-    reponse = client.post("/ruches", json=fiche)
+    reponse = client.post("/ruches", json=fiche, headers={"X-Role": "apiculteur"})
     assert reponse.status_code == 422
 
 def test_suppression_sans_role():
