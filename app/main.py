@@ -20,7 +20,6 @@ app.include_router(sites.routeur)
 app.include_router(mesures.routeur)
 app.include_router(alertes.routeur)
 
-# Gestionnaires d'exceptions
 app.add_exception_handler(RucheIntrouvable, gerer_ruche_introuvable)
 app.add_exception_handler(TrameRejouee, gerer_trame_rejouee)
 app.add_exception_handler(ErreurTemperature, gerer_erreur_temperature)
