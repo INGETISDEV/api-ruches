@@ -17,7 +17,7 @@ def recevoir_mesure(mesure: Mesure, taches: BackgroundTasks):
         raise RucheIntrouvable(mesure.id_ruche)
     verifier_non_rejouee(mesure)
     MESURES.append(mesure)
-    taches.add_task(analyser_mesure, mesure)
+    taches.add_task(analyser_mesure, mesure, False)
     return mesure
 
 @routeur.get("/ruches/{id_ruche}/mesures")

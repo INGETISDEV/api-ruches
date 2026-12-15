@@ -14,6 +14,17 @@ class TrameRejouee(Exception):
         self.id_ruche = id_ruche
         self.horodatage = horodatage
 
+class VariationTemperature(Exception):
+    def __init__(self, id_ruche: str, difference_c: float):
+        self.id_ruche = id_ruche
+        self.difference_c = difference_c
+
+class SiteIntrouvable(Exception):
+    def __init__(self, id_site: str):
+        self.id_site = id_site
+
+ErreurTemperature = VariationTemperature
+
 #### Gestionnaires
 async def gerer_ruche_introuvable(request: Request, exc: RucheIntrouvable):
     ## Message equipe
@@ -31,4 +42,28 @@ async def gerer_trame_rejouee(request: Request, exc: TrameRejouee):
     return JSONResponse(
         status_code=409,
         content={"erreur": "trame_rejouee", "message": "Cette mesure a déjà été reçue."},
+    )
+
+async def gerer_variation_temperature(request: Request, exc: VariationTemperature):
+    journal.warning(
+        "Variation de température importante: %s %.1f °C",
+        exc.id_ruche,
+        exc.difference_c,
+    )
+    return JSONResponse(
+        status_code=422,
+        content={
+            "erreur": "variation_temperature",
+            "message": f"La température varie de {abs(exc.difference_c):.1f} °C.",
+        },
+    )
+
+async def gerer_site_introuvable(request: Request, exc: SiteIntrouvable):
+    journal.warning("Site %s introuvable sur %s", exc.id_site, request.url.path)
+    return JSONResponse(
+        status_code=404,
+        content={
+            "erreur": "site_introuvable",
+            "message": f"Le site {exc.id_site} n'existe pas",
+        },
     )
