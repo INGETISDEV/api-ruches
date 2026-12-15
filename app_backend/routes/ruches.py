@@ -1,6 +1,6 @@
 from fastapi import APIRouter, Depends, HTTPException, status
 
-from app_backend.dependances import obtenir_ruche, verifier_apiculteur
+from app_backend.dependances import obtenir_ruche_ou_404, verifier_apiculteur
 from app_backend.donnees import RUCHES, trouver_ruche, trouver_site
 from app_backend.models import RucheCreate, RucheResponse, RucheUpdate
 
@@ -38,7 +38,7 @@ def stat_ruches():
 
 
 @router.get("/{ruche_id}", response_model=RucheResponse, status_code=status.HTTP_200_OK)
-def lire_ruche(ruche: dict = Depends(obtenir_ruche)):
+def lire_ruche(ruche: dict = Depends(obtenir_ruche_ou_404)):
     return ruche
 
 
@@ -65,7 +65,7 @@ def creer_ruche(ruche: RucheCreate):
 
 
 @router.put("/{ruche_id}", response_model=RucheResponse, status_code=status.HTTP_200_OK)
-def update_ruche(ruche_update: RucheUpdate, ruche: dict = Depends(obtenir_ruche)):
+def update_ruche(ruche_update: RucheUpdate, ruche: dict = Depends(obtenir_ruche_ou_404)):
     champs = ruche_update.model_dump(exclude_unset=True, exclude_none=True)
     if "id_site" in champs and trouver_site(champs["id_site"]) is None:
         raise HTTPException(
@@ -81,5 +81,5 @@ def update_ruche(ruche_update: RucheUpdate, ruche: dict = Depends(obtenir_ruche)
     status_code=status.HTTP_204_NO_CONTENT,
     dependencies=[Depends(verifier_apiculteur)],
 )
-def supprimer_ruche(ruche: dict = Depends(obtenir_ruche)):
+def supprimer_ruche(ruche: dict = Depends(obtenir_ruche_ou_404)):
     RUCHES.remove(ruche)

@@ -88,6 +88,8 @@ MESURES = [
     },
 ]
 
+ALERTES: list[dict] = []
+
 
 def trouver_site(site_id: str) -> dict | None:
     return next((s for s in SITES if s["id"] == site_id), None)
@@ -99,3 +101,23 @@ def trouver_ruche(ruche_id: str) -> dict | None:
 
 def trouver_mesure(mesure_id: int) -> dict | None:
     return next((m for m in MESURES if m["id"] == mesure_id), None)
+
+
+def mesures_ruche(ruche_id: str) -> list[dict]:
+    """Renvoie toutes les mesures d'une ruche triées par horodatage croissant."""
+    return sorted(
+        (m for m in MESURES if m["id_ruche"] == ruche_id),
+        key=lambda m: m["horodatage"],
+    )
+
+
+def derniere_mesure(ruche_id: str) -> dict | None:
+    """Renvoie la mesure la plus récente d'une ruche (ou None)."""
+    mesures = mesures_ruche(ruche_id)
+    return mesures[-1] if mesures else None
+
+
+def mesure_precedente(ruche_id: str) -> dict | None:
+    """Renvoie l'avant-dernière mesure d'une ruche (ou None si moins de 2 mesures)."""
+    mesures = mesures_ruche(ruche_id)
+    return mesures[-2] if len(mesures) >= 2 else None

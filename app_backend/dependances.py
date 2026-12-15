@@ -2,6 +2,7 @@ from fastapi import Depends, HTTPException, status
 from fastapi.security import APIKeyHeader
 
 from app_backend.donnees import trouver_mesure, trouver_ruche, trouver_site
+from app_backend.erreurs import RucheIntrouvable, SiteIntrouvable
 
 api_key_header = APIKeyHeader(name="X-API-Key", auto_error=False)
 
@@ -38,24 +39,22 @@ def verifier_apiculteur(role: str = Depends(obtenir_role)) -> str:
     return role
 
 
-def obtenir_site(site_id: str) -> dict:
+def obtenir_site_ou_404(site_id: str) -> dict:
     site = trouver_site(site_id)
     if site is None:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND,
-            detail=f"Site '{site_id}' introuvable",
-        )
+        raise SiteIntrouvable(site_id)
     return site
 
 
-def obtenir_ruche(ruche_id: str) -> dict:
+def obtenir_ruche_ou_404(ruche_id: str) -> dict:
     ruche = trouver_ruche(ruche_id)
     if ruche is None:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND,
-            detail=f"Ruche '{ruche_id}' introuvable",
-        )
+        raise RucheIntrouvable(ruche_id)
     return ruche
+
+
+obtenir_site = obtenir_site_ou_404
+obtenir_ruche = obtenir_ruche_ou_404
 
 
 def obtenir_mesure(mesure_id: int) -> dict:
