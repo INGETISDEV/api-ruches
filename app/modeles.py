@@ -40,6 +40,7 @@ class SiteReponse(BaseModel):
     pays: str
     climat: str
 
+
 ## MESURES MODELES
 class Mesure(BaseModel):
     id_ruche: str
@@ -48,3 +49,16 @@ class Mesure(BaseModel):
     temps_interne_c: float = Field(ge=0, le=60)
     humidite: float = Field(ge=0, le=100)
     batterie_pct: int = Field(ge=0, le=100)
+
+
+ 
+
+## ALERTES MODELES
+class Alerte(BaseModel):
+    id_ruche: str
+    type: str
+    message: str
+    creee_le: datetime
+    traitee: bool = False
+
+

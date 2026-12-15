@@ -2,6 +2,9 @@ from fastapi import APIRouter, HTTPException, Depends
 from app.donnees import SITES, trouver_site
 from app.modeles import SiteReponse, SiteCreation
 from app.dependances import verifier_admin
+import asyncio
+import time
+from app.erreurs import SiteIntrouvable
 
 routeur = APIRouter(prefix="/sites", tags=["Sites"])
 
@@ -26,5 +29,36 @@ def creer_site(fiche: SiteCreation):
 def supprimer_sites(id_sites: str):
     site = trouver_site(id_sites)
     if site is None:
-        raise HTTPException(status_code=404, detail="Site Introuvable")
+        raise SiteIntrouvable(id_sites)
     SITES.remove(site)
+
+### Passerelle
+async def interroger_passerelle(id_site):
+    await asyncio.sleep(1) # faire une pause de 1s sans bloque l'api
+    return {"id_site": id_site, "etat": "en ligne" }
+
+@routeur.get("/{id_site}/synchronisation")
+async def synchroniser_sites(id_site: str):
+    return await interroger_passerelle(id_site)
+
+@routeur.get("/{id_ruche}/synchronisation/sequentielle")
+
+async def synchroniser_un_par_un():
+    debut = time.perf_counter() # compter la performance
+    resultats = []
+    for id_site in SITES:
+        resultat = await interroger_passerelle(id_site)
+        resultats.append(resultat)
+
+    fin = round(time.perf_counter()- debut, 1)
+    return {"duree_s": fin, "sites": resultats}
+
+@routeur.get("/{id_site}/synchronisation/parallele")
+async def synchroniser_tous():
+    debut = time.perf_counter()
+    taches = []
+    for id_site in SITES:
+        taches.append(interroger_passerelle(id_site))
+    resultats = await asyncio.gather(*taches)
+    fin = round(time.perf_counter() - debut, 1)
+    return {"duree_s": fin, "sites": resultats}
