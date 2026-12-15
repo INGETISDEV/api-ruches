@@ -19,6 +19,10 @@ class VariationTemperature(Exception):
         self.id_ruche = id_ruche
         self.variation = variation
 
+class SiteIntrouvable(Exception):
+    def __init__(self, id_site: str):
+        self.id_site = id_site
+
 #### Gestionnaires
 async def gerer_ruche_introuvable(request: Request, exc: RucheIntrouvable):
     ## Message equipe
@@ -47,4 +51,11 @@ async def gerer_variation_temperature(request: Request, exc: VariationTemperatur
             "erreur": "variation_temperature",
             "message": f"La température de la ruche {exc.id_ruche} a {sens} de {abs(exc.variation):.1f} °C",
         },
+    )
+
+async def gerer_site_introuvable(request: Request, exc: SiteIntrouvable):
+    journal.warning("Site %s introuvable sur %s %s", exc.id_site, request.method, request.url.path)
+    return JSONResponse(
+        status_code=404,
+        content={"erreur": "site_introuvable", "message": f"Le site {exc.id_site} n'existe pas"},
     )

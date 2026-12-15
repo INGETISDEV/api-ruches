@@ -1,6 +1,7 @@
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends
 from app.dependances import verifier_admin
 from app.donnees import SITES, trouver_site
+from app.erreurs import SiteIntrouvable
 from app.modeles import SiteReponse, SiteCreation
 import asyncio
 import time
@@ -29,7 +30,7 @@ def creer_site(fiche: SiteCreation):
 def supprimer_sites(id_sites: str):
     site = trouver_site(id_sites)
     if site is None:
-        raise HTTPException(status_code=404, detail="Site Introuvable")
+        raise SiteIntrouvable(id_sites)
     SITES.remove(site)
 
 ### Passerelle
@@ -40,6 +41,8 @@ async def interroger_passerelle(id_site: str):
 
 @routeur.get("/{id_site}/synchronisation")
 async def synchroniser_sites(id_site: str):
+    if trouver_site(id_site) is None:
+        raise SiteIntrouvable(id_site)
     return await interroger_passerelle(id_site)
 
 @routeur.get("/synchronisation/sequentielle")
