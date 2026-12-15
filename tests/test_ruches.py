@@ -1,3 +1,5 @@
+import pytest
+
 from tests.outils import client
 from app.donnees import RUCHES
 from app.dependances import verifier_admin
@@ -28,7 +30,7 @@ def test_creer_ruche():
     fiche = {"id": "SN-CASA-021", "id_site": "SN-CASA", "cooperative": "Coop. Kassoumay",
         "latitude_ref": 12.5870, "longitude_ref": -16.2810, "statut": "active", "poids_kg": 12.5,
     }
-    reponse = client.post("/ruches", json=fiche)
+    reponse = client.post("/ruches", json=fiche, headers={"X-Role": "apiculteur"})
     assert reponse.status_code == 201
     assert reponse.json()["statut"] == "active"
     assert client.get("/ruches/SN-CASA-021").status_code == 200
@@ -37,7 +39,7 @@ def test_creer_ruche_poids_negatif():
     fiche = {"id": "SN-CASA-021", "id_site": "SN-CASA", "cooperative": "Coop. Kassoumay",
         "latitude_ref": 12.5870, "longitude_ref": -16.2810, "statut": "active", "poids_kg": -12.5,
     }
-    reponse = client.post("/ruches", json=fiche)
+    reponse = client.post("/ruches", json=fiche, headers={"X-Role": "apiculteur"})
     assert reponse.status_code == 422
 
 def test_suppression_sans_role():
@@ -55,3 +57,13 @@ def test_suppression__role_admin_inexistant():
 def test_suppression__role_admin_existant():
     reponse = client.delete("/ruches/CI-MAN-001", headers={"X-Role": "admin"})
     assert reponse.status_code == 204
+
+
+
+@pytest.mark.parametrize("headers", [{}, {"X-Role": "admin"}, {"X-Role": "visiteur"}])
+def test_creation_ruche_refusee_sans_role_apiculteur(headers):
+    fiche = {"id": "SN-CASA-021", "id_site": "SN-CASA", "cooperative": "Coop. Kassoumay",
+        "latitude_ref": 12.5870, "longitude_ref": -16.2810, "poids_kg": 12.5,
+    }
+    assert client.post("/ruches", json=fiche, headers=headers).status_code == 403
+    assert client.get("/ruches/SN-CASA-021").status_code == 404

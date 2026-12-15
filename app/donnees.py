@@ -79,11 +79,8 @@ def trouver_site(id_site: str):
             return site
     return None
 
-def mesure_precedente(mesure: Mesure):
-    mesures_de_la_ruche = []
-    for m in MESURES:
-        if m.id_ruche == mesure.id_ruche:
-            mesures_de_la_ruche.append(m)
-    if len(mesures_de_la_ruche) < 2:
-        return None
-    return mesures_de_la_ruche[-2]
+def mesure_precedente(mesure: Mesure) -> Mesure | None:
+    for precedente in reversed(MESURES):
+        if precedente.id_ruche == mesure.id_ruche:
+            return precedente
+    return None

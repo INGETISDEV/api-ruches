@@ -1,5 +1,5 @@
-from fastapi import APIRouter, HTTPException, BackgroundTasks
-from app.donnees import MESURES, trouver_ruche
+from fastapi import APIRouter, BackgroundTasks
+from app.donnees import MESURES, mesure_precedente, trouver_ruche
 from app.modeles import Mesure
 from app.analyse import analyser_mesure
 from app.erreurs import RucheIntrouvable, TrameRejouee
@@ -12,12 +12,13 @@ def verifier_non_rejouee(mesure: Mesure):
             raise TrameRejouee(mesure.id_ruche, mesure.horodatage)
 
 @routeur.post("", status_code=201, response_model=Mesure)
-def recevoir_mesure(mesure: Mesure, taches: BackgroundTasks):
+async def recevoir_mesure(mesure: Mesure, taches: BackgroundTasks):
     if trouver_ruche(mesure.id_ruche) is None:
         raise RucheIntrouvable(mesure.id_ruche)
     verifier_non_rejouee(mesure)
+    precedente = mesure_precedente(mesure)
     MESURES.append(mesure)
-    taches.add_task(analyser_mesure, mesure)
+    taches.add_task(analyser_mesure, mesure, precedente)
     return mesure
 
 @routeur.get("/ruches/{id_ruche}/mesures")
