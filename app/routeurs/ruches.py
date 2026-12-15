@@ -1,12 +1,12 @@
 from fastapi import APIRouter, HTTPException, Depends
 from app.modeles import RucheReponse, RucheCreation
 from app.donnees import RUCHES, trouver_ruche
-from app.dependances import verifier_admin, verifier_apiculteur, obtenir_ruche_ou_404
+from app.dependances import obtenir_ruche_ou_404, verifier_admin, verifier_apiculteur
 
 routeur = APIRouter(prefix="/ruches", tags=["Ruches"])
 
 @routeur.get("")
-def lister_ruches(id_site: str | None = None, limite: int = 2):
+def lister_ruches(id_site: str | None = None, limite: int = len(RUCHES)):
     resultat = []
     for ruche in RUCHES:
         if id_site is None or ruche.id_site == id_site:
