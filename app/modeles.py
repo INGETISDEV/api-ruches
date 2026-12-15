@@ -2,6 +2,8 @@ from pydantic import BaseModel, Field
 from enum import Enum
 from datetime import datetime
 
+TYPE_ALERTE_TEMPERATURE_QUEENBEE = "temperature"
+
 ### RUCHES MODELES ###
 MOTIF_ID_SITE = r"^[A-Z]{2}-[A-Z]{3,4}$"
 MOTIF_ID_RUCHE= r"^[A-Z]{2}-[A-Z]{3,4}-\d{3}"

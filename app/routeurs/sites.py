@@ -1,7 +1,8 @@
 from fastapi import APIRouter, Depends
-from app.donnees import SITES
+from app.donnees import SITES, trouver_site
 from app.modeles import SiteReponse, SiteCreation
-from app.dependances import obtenir_site_ou_404, verifier_admin
+from app.dependances import verifier_admin
+from app.erreurs import SiteQueenBeeIntrouvable
 import asyncio
 import time
 
@@ -25,9 +26,13 @@ def creer_site(fiche: SiteCreation):
     SITES.append(site)
     return site
 
-@routeur.delete("/{id_site}", status_code=204, dependencies=[Depends(verifier_admin)])
-def supprimer_sites(site: SiteCreation = Depends(obtenir_site_ou_404)):
+@routeur.delete("/{id_sites}", status_code=204, dependencies=[Depends(verifier_admin)])
+def supprimer_sites(id_sites: str):
+    site = trouver_site(id_sites)
+    if site is None:
+        raise SiteQueenBeeIntrouvable(id_sites)
     SITES.remove(site)
+
 ### Passerelle
 
 async def interroger_passerelle(id_site: str):
