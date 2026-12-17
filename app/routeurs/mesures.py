@@ -1,4 +1,4 @@
-from fastapi import APIRouter, HTTPException, BackgroundTasks
+from fastapi import APIRouter, BackgroundTasks
 from app.donnees import MESURES, trouver_ruche
 from app.modeles import Mesure
 from app.analyse import analyser_mesure

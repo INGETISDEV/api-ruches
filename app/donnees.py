@@ -84,6 +84,8 @@ def mesure_precedente(mesure: Mesure):
     for m in MESURES:
         if m.id_ruche == mesure.id_ruche:
             mesures_de_la_ruche.append(m)
+        if m is mesure:
+            break
     if len(mesures_de_la_ruche) < 2:
         return None
     return mesures_de_la_ruche[-2]
